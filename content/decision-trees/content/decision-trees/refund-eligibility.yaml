@@ -1,0 +1,36 @@
+name: Refund Eligibility Decision Tree
+description: Determine if a refund request meets criteria.
+version: 1.0
+last_updated: 2026-03-10
+
+nodes:
+  - id: start
+    text: Is the request within 14 days of purchase?
+    yes: check_usage
+    no: out_of_window
+
+  - id: check_usage
+    text: Has the service been used more than 10%?
+    yes: no_refund
+    no: check_reason
+
+  - id: check_reason
+    text: Is the reason "technical issue" or "billing error"?
+    yes: eligible
+    no: review_manually
+
+  - id: out_of_window
+    text: Refund not possible. Offer credit or escalate.
+    action: deny
+
+  - id: no_refund
+    text: Usage exceeds threshold. Not eligible.
+    action: deny
+
+  - id: eligible
+    text: Eligible for full refund.
+    action: approve
+
+  - id: review_manually
+    text: Requires manager review.
+    action: escalate

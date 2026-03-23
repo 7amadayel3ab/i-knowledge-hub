@@ -1,0 +1,46 @@
+# Taxonomy Schema for Knowledge Hub
+version: 1.0
+last_updated: 2026-03-01
+
+categories:
+  - Technical Support
+  - Finance & Billing
+  - Customer Service
+  - Process & Tools
+
+tags:
+  - password
+  - account
+  - security
+  - vpn
+  - network
+  - billing
+  - refund
+  - crm
+  - salesforce
+  - onboarding
+  - escalation
+  - vip
+
+audience_types:
+  - agent
+  - manager
+  - customer
+
+attributes:
+  - name: last_updated
+    type: date
+    required: true
+  - name: source
+    type: string
+    description: Team that owns the content
+  - name: related_articles
+    type: list
+    description: IDs of related articles
+
+# Relationships
+relations:
+  - type: see_also
+    description: Links between articles
+  - type: used_in
+    description: Which processes use this content

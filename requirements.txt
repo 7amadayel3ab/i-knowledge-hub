@@ -1,0 +1,10 @@
+markdown
+pyyaml
+pandas
+matplotlib
+jupyter
+sentence-transformers
+faiss-cpu
+whoosh
+langchain
+openai  # optional, for LLM calls
